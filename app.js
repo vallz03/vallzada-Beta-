@@ -40,7 +40,7 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   shirt: '<path d="M8 4 3 7l2 5 3-1v10h8V11l3 1 2-5-5-3a4 4 0 0 1-8 0Z"/>',
-  shoe: '<path d="M3 14c4 0 6-5 6-9h4c0 5 4 7 8 8v5H3v-4Z"/>',
+  shoe: '<path d="M3 17v-4.5c0-.8.6-1.5 1.4-1.5 1.6 0 3-.8 3.8-2.1L9 7.5l2.6 2.2c.8.7 1.8 1.1 2.8 1.2l4.6.6c1.6.2 3 1.6 3 3.3V17"/><path d="M2.5 17h19a.5.5 0 0 1 .5.5v1.5a.5.5 0 0 1-.5.5h-19a.5.5 0 0 1-.5-.5v-1.5a.5.5 0 0 1 .5-.5Z"/><path d="m10.2 9.8 1.3 1.5M13 11l1 1.5"/>',
   headphones: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1v-5ZM20 14h-3v6h2a1 1 0 0 0 1-1v-5Z"/>',
   watch: '<rect x="7" y="6" width="10" height="12" rx="3"/><path d="m9 6 1-4h4l1 4M9 18l1 4h4l1-4"/>',
   filter: '<path d="M4 6h16M7 12h10M10 18h4"/><circle cx="8" cy="6" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/>',
