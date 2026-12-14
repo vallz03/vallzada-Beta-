@@ -15,6 +15,17 @@ const categories = [
   { label: 'Aksesori', icon: 'watch' },
 ];
 
+// Gambar sementara (SVG) untuk produk baru — ganti dengan URL foto asli bila sudah ada.
+const tile = (bg, fg, path) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480"><rect width="400" height="480" fill="${bg}"/><circle cx="200" cy="230" r="120" fill="${fg}" opacity=".08"/><g transform="translate(88 118) scale(10.2)" fill="none" stroke="${fg}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${path}</g></svg>`);
+const P = {
+  shoe: '<path d="M3 17v-4.5c0-.8.6-1.5 1.4-1.5 1.6 0 3-.8 3.8-2.1L9 7.5l2.6 2.2c.8.7 1.8 1.1 2.8 1.2l4.6.6c1.6.2 3 1.6 3 3.3V17"/><path d="M2.5 17h19a.5.5 0 0 1 .5.5v1.5a.5.5 0 0 1-.5.5h-19a.5.5 0 0 1-.5-.5v-1.5a.5.5 0 0 1 .5-.5Z"/><path d="m10.2 9.8 1.3 1.5M13 11l1 1.5"/>',
+  shirt: '<path d="M8 4 3 7l2 5 3-1v10h8V11l3 1 2-5-5-3a4 4 0 0 1-8 0Z"/>',
+  headphones: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1v-5ZM20 14h-3v6h2a1 1 0 0 0 1-1v-5Z"/>',
+  watch: '<rect x="7" y="6" width="10" height="12" rx="3"/><path d="m9 6 1-4h4l1 4M9 18l1 4h4l1-4"/>',
+  bag: '<path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+};
+
 const products = [
   { id: 1, name: 'Terra Loafers', category: 'Sepatu', price: 749000, rating: 4.9, color: 'Cokelat', sizes: SHOE_SIZES,
     image: 'https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?auto=format&fit=crop&w=700&q=85' },
@@ -24,6 +35,22 @@ const products = [
     image: 'https://images.unsplash.com/photo-1786872814428-1f0d8d685217?auto=format&fit=crop&w=700&q=85' },
   { id: 4, name: 'Loom Knit Vest', category: 'Pakaian', price: 489000, rating: 4.8, color: 'Oat', sizes: CLOTHING_SIZES,
     image: 'https://images.unsplash.com/photo-1609838910949-e7928cc5f5ee?auto=format&fit=crop&w=700&q=85' },
+  { id: 5, name: 'Atlas Court Sneakers', category: 'Sepatu', price: 679000, rating: 4.7, color: 'Putih', sizes: SHOE_SIZES,
+    image: tile('#e8e4da', '#244732', P.shoe) },
+  { id: 6, name: 'Ridge Suede Derby', category: 'Sepatu', price: 929000, rating: 4.6, color: 'Cokelat Tua', sizes: SHOE_SIZES,
+    image: tile('#e3d7c8', '#6b4430', P.shoe) },
+  { id: 7, name: 'Haven Linen Shirt', category: 'Pakaian', price: 359000, rating: 4.7, color: 'Putih Gading', sizes: CLOTHING_SIZES,
+    image: tile('#e9e6dc', '#4a574e', P.shirt) },
+  { id: 8, name: 'Mono Crewneck Tee', category: 'Pakaian', price: 229000, rating: 4.5, color: 'Hijau Zaitun', sizes: CLOTHING_SIZES,
+    image: tile('#dde4d6', '#244732', P.shirt) },
+  { id: 9, name: 'Pulse Wireless Earbuds', category: 'Audio', price: 549000, rating: 4.6, color: 'Hitam',
+    image: tile('#d9ddd6', '#1e2b22', P.headphones) },
+  { id: 10, name: 'Echo Mini Speaker', category: 'Audio', price: 699000, rating: 4.7, color: 'Abu-abu',
+    image: tile('#e1e3dc', '#34463a', P.headphones) },
+  { id: 11, name: 'Orbit Minimal Watch', category: 'Aksesori', price: 1199000, rating: 4.8, color: 'Perak',
+    image: tile('#e4e2da', '#8a5b42', P.watch) },
+  { id: 12, name: 'Field Canvas Tote', category: 'Aksesori', price: 329000, rating: 4.5, color: 'Krem',
+    image: tile('#ebe4d3', '#a04d2e', P.bag) },
 ];
 
 const ICONS = {
