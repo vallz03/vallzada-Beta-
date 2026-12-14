@@ -3622,3 +3622,29 @@ body { background: var(--nm-bg); }
   /* sisi kiri tidak bisa di-scroll, jadi aman melebar sampai tepi layar */
   .search-row::before { left: -200px; }
 }
+
+/* ===== Install aplikasi (PWA) ===== */
+.install-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 40px 14px 14px;
+  border-radius: 22px;
+  background: var(--nm-bg);
+  box-shadow: var(--nm-out);
+}
+.install-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; color: var(--nm-green); background: var(--nm-bg); box-shadow: var(--nm-in-sm); }
+.install-card strong { display: block; font-size: 13px; }
+.install-card small { display: block; margin-top: 2px; color: #5d675f; font-size: 10px; line-height: 1.4; }
+.install-btn { min-height: 38px; padding: 0 16px; border-radius: 13px; color: #fff; background: var(--nm-green); box-shadow: var(--nm-out-xs); font-size: 11px; font-weight: 700; }
+.install-btn:active { box-shadow: var(--nm-press-green); }
+.install-close { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; color: #5d675f; }
+.install-close:hover { color: #1e2b22; }
+.install-note { margin-bottom: 16px; padding: 12px 14px; border-radius: 14px; color: #8a4b1d; background: var(--nm-bg); box-shadow: var(--nm-in-sm); font-size: 11px; line-height: 1.5; }
+.install-steps { display: grid; gap: 12px; margin: 18px 0 24px; }
+.install-steps li { display: grid; grid-template-columns: 30px 1fr; align-items: start; gap: 12px; color: #34463a; font-size: 12px; line-height: 1.55; }
+.install-steps i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--nm-green); background: var(--nm-bg); box-shadow: var(--nm-out-xs); font-size: 12px; font-style: normal; font-weight: 700; }
+.install-sheet h2 { margin-bottom: 10px; }
