@@ -126,7 +126,7 @@
 }
 
 .location-button small, .product-copy small, .cart-item small {
-  color: #7a817b;
+  color: #59635b;
   font-size: 11px;
   letter-spacing: .02em;
 }
@@ -383,7 +383,7 @@
 }
 
 .section-heading > button, .section-heading > span {
-  color: #747d76;
+  color: #58625a;
   font-size: 11px;
   font-weight: 600;
 }
@@ -401,7 +401,7 @@
   display: grid;
   justify-items: end;
   gap: 3px;
-  color: #747d76;
+  color: #58625a;
   font-size: 11px;
   font-weight: 600;
 }
@@ -604,7 +604,7 @@
 
 .empty-state p {
   margin: 4px 0 14px;
-  color: #7a817c;
+  color: #59635b;
   font-size: 12px;
 }
 
@@ -636,7 +636,7 @@
   display: grid;
   justify-items: center;
   gap: 3px;
-  color: #89908a;
+  color: #5f6962;
   transition: color 240ms ease, transform 240ms ease;
 }
 
@@ -839,7 +839,7 @@
 }
 
 .cart-sheet > h2 span {
-  color: #89908a;
+  color: #5f6962;
   font-family: 'DM Sans', sans-serif;
   font-size: 15px;
 }
@@ -1081,7 +1081,7 @@
   display: grid;
   justify-items: center;
   gap: 6px;
-  color: #999e9a;
+  color: #6f7871;
 }
 
 .checkout-progress > div > span {
@@ -1142,7 +1142,7 @@
 
 .form-intro {
   margin-bottom: 6px;
-  color: #737c76;
+  color: #566058;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -1386,7 +1386,7 @@
 }
 
 .checkout-success > div small {
-  color: #79837c;
+  color: #576159;
   font-size: 9px;
 }
 
@@ -1908,7 +1908,7 @@
 .checkout-progress > li {
   position: relative;
   z-index: 1;
-  color: #999e9a;
+  color: #6f7871;
 }
 
 .checkout-progress > li > button {
@@ -2116,7 +2116,7 @@
 }
 
 .profile-stats small {
-  color: #7a817b;
+  color: #59635b;
   font-size: 11px;
   font-weight: 600;
 }
@@ -2144,7 +2144,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  color: #8a918b;
+  color: #5f6962;
   text-align: left;
   transition: background 240ms ease;
 }
@@ -2183,7 +2183,7 @@
 
 .menu-copy small {
   overflow: hidden;
-  color: #7a817b;
+  color: #59635b;
   font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2275,7 +2275,7 @@
 }
 
 .order-head small {
-  color: #7a817b;
+  color: #59635b;
   font-size: 11px;
 }
 
@@ -2326,7 +2326,7 @@
 }
 
 .order-foot span {
-  color: #7a817b;
+  color: #59635b;
   font-size: 12px;
 }
 
@@ -2551,7 +2551,7 @@
 }
 
 .wallet-copy small {
-  color: #737c76;
+  color: #566058;
   font-size: 11px;
 }
 
@@ -2700,7 +2700,7 @@
 .tx-empty {
   padding: 14px;
   border-radius: 14px;
-  color: #737c76;
+  color: #566058;
   background: #f3f1ea;
   font-size: 12px;
   text-align: center;
@@ -2901,7 +2901,7 @@
   color: #244732; background: #eef3ed; text-align: left;
 }
 .track-button > span { min-width: 0; flex: 1; display: grid; }
-.track-button small { color: #79837c; font-size: 10px; }
+.track-button small { color: #576159; font-size: 10px; }
 .track-button strong { font-size: 12px; }
 .track-button em {
   display: flex; align-items: center; gap: 2px;
@@ -2952,7 +2952,7 @@
 }
 .route-ends {
   display: flex; justify-content: space-between; gap: 10px;
-  margin-top: 4px; color: #7a817b; font-size: 10px; font-weight: 600;
+  margin-top: 4px; color: #59635b; font-size: 10px; font-weight: 600;
 }
 .route-now {
   display: flex; align-items: center; gap: 10px;
@@ -2960,7 +2960,7 @@
   border-top: 1px dashed #e4e1d8; color: #a04d2e;
 }
 .route-now span { display: grid; }
-.route-now small { color: #7a817b; font-size: 10px; }
+.route-now small { color: #59635b; font-size: 10px; }
 .route-now strong { color: #1e2b22; font-size: 13px; }
 
 .track-timeline { display: grid; margin: 0 0 20px; padding: 0; list-style: none; }
@@ -2987,14 +2987,14 @@
 .track-timeline div { display: grid; gap: 1px; }
 .track-timeline strong { color: #9aa29b; font-size: 12px; }
 .track-timeline li.done strong, .track-timeline li.current strong { color: #1e2b22; }
-.track-timeline small { color: #7a817b; font-size: 11px; }
+.track-timeline small { color: #59635b; font-size: 11px; }
 .track-timeline time { color: #98a099; font-size: 10px; }
 
 .sim-box {
   padding: 13px 14px; border: 1px dashed #d5d0c4;
   border-radius: 14px; background: #faf8f2;
 }
-.sim-box p { margin-bottom: 10px; color: #7a817b; font-size: 10px; line-height: 1.5; }
+.sim-box p { margin-bottom: 10px; color: #59635b; font-size: 10px; line-height: 1.5; }
 .sim-box > div { display: flex; gap: 8px; }
 .sim-box button {
   flex: 1; padding: 9px 10px; border: 1px solid #d5d0c4; border-radius: 10px;
@@ -3045,7 +3045,7 @@
 .combo-split p {
   grid-column: 1 / -1;
   margin: 0;
-  color: #737c76;
+  color: #566058;
   font-size: 10px;
 }
 /* Dropdown kota/kecamatan & rincian ongkir */
@@ -3317,7 +3317,7 @@
 }
 
 .rating-form strong, .return-form strong { font-size: 13px; }
-.rating-form small, .rating-done small, .return-form small { color: #79837c; font-size: 11px; }
+.rating-form small, .rating-done small, .return-form small { color: #576159; font-size: 11px; }
 
 .stars { display: flex; gap: 4px; }
 
@@ -3370,3 +3370,255 @@
 }
 
 .return-actions button.primary { color: #fff; background: #244732; }
+
+/* =====================================================================
+   TEMA NEUMORPHISM
+   Satu warna permukaan, elemen "timbul" (raised) memakai bayangan terang
+   di kiri-atas + gelap di kanan-bawah, elemen "cekung" (inset) untuk input
+   dan status terpilih. Diletakkan di akhir agar menimpa gaya sebelumnya.
+   ===================================================================== */
+:root {
+  --nm-bg: #e4e8e1;
+  --nm-light: #fbfdf9;
+  --nm-dark: #b8bfb4;
+  --nm-line: rgba(184, 191, 180, .55);
+  --nm-green: #244732;
+  --nm-accent: #dd6e42;
+
+  --nm-out-lg: 12px 12px 26px var(--nm-dark), -12px -12px 26px var(--nm-light);
+  --nm-out: 8px 8px 18px var(--nm-dark), -8px -8px 18px var(--nm-light);
+  --nm-out-sm: 5px 5px 11px var(--nm-dark), -5px -5px 11px var(--nm-light);
+  --nm-out-xs: 3px 3px 7px var(--nm-dark), -3px -3px 7px var(--nm-light);
+  --nm-in: inset 4px 4px 9px var(--nm-dark), inset -4px -4px 9px var(--nm-light);
+  --nm-in-sm: inset 2px 2px 5px var(--nm-dark), inset -2px -2px 5px var(--nm-light);
+  --nm-press-green: inset 4px 4px 9px rgba(0, 0, 0, .38), inset -3px -3px 8px rgba(255, 255, 255, .14);
+  background: var(--nm-bg);
+}
+
+body { background: var(--nm-bg); }
+.phone-shell { background: var(--nm-bg); box-shadow: none; }
+.bottom-sheet { background: var(--nm-bg); box-shadow: 0 -14px 40px rgba(60, 72, 60, .22); }
+.sheet-backdrop { background: rgba(48, 60, 50, .38); }
+.sheet-handle { background: var(--nm-dark); }
+.order-total { background: var(--nm-bg); }
+
+/* ---------- Timbul (raised) ---------- */
+.icon-button, .filter-trigger, .favorite, .add-button, .sheet-close,
+.category span, .wallet-card, .profile-stats button, .menu-group,
+.order-card, .route-card, .tx-row, .delivery-summary, .eta-card,
+.payment-options > button, .choice-grid button, .rating-choices button,
+.topup-presets button, .size-options button, .return-reasons button,
+.sim-box button, .order-action, .active-chips button, .filter-actions button,
+.cancel-confirm button, .return-actions button, .track-button,
+.checkout-progress > li > button > span, .product-image {
+  border: 0;
+  color: #34463a;
+  background: var(--nm-bg);
+  box-shadow: var(--nm-out-sm);
+  transition: box-shadow 220ms ease, color 220ms ease, background 220ms ease, transform 220ms ease;
+}
+
+.wallet-card, .order-card, .route-card, .menu-group, .delivery-summary, .eta-card, .profile-stats button { box-shadow: var(--nm-out); }
+.product-image { border-radius: 22px; box-shadow: var(--nm-out); }
+.product-image img { border-radius: 22px; }
+.menu-group { border-radius: 24px; }
+
+.icon-button:hover, .profile-stats button:hover, .menu-item:hover, .order-action:hover,
+.order-action.neutral:hover, .cancel-confirm button:hover, .return-actions button:hover { background: var(--nm-bg); }
+.icon-button:hover, .profile-stats button:hover, .favorite:hover, .add-button:hover { box-shadow: var(--nm-out); }
+
+/* tekan = cekung */
+.icon-button:active, .filter-trigger:active, .favorite:active, .add-button:active, .sheet-close:active,
+.category:active span, .profile-stats button:active, .payment-options > button:active,
+.choice-grid button:active, .rating-choices button:active, .topup-presets button:active,
+.size-options button:active, .return-reasons button:active, .sim-box button:active,
+.order-action:active, .active-chips button:active, .filter-actions button:active,
+.track-button:active, .bottom-nav button:active { box-shadow: var(--nm-in-sm); }
+
+.add-button { color: var(--nm-green); }
+.add-button:hover { color: var(--nm-green); background: var(--nm-bg); transform: none; }
+.favorite { background: var(--nm-bg); }
+.favorite.active { color: #d85f3b; background: var(--nm-bg); box-shadow: var(--nm-in-sm); }
+.filter-trigger.active { color: #fff; background: var(--nm-green); box-shadow: var(--nm-out-sm); }
+.filter-trigger span, .notification-dot, .nav-icon i { border-color: var(--nm-bg); }
+.rating { background: rgba(30, 43, 34, .72); }
+
+/* ---------- Terpilih / aktif = cekung ---------- */
+.category.active span, .choice-grid button.selected, .rating-choices button.selected,
+.topup-presets button.selected, .size-options button.selected, .return-reasons button.selected,
+.payment-options > button.selected, .bottom-nav button.active, .checkout-progress > li.current > button > span {
+  color: var(--nm-green);
+  border: 0;
+  background: var(--nm-bg);
+  box-shadow: var(--nm-in-sm);
+  font-weight: 700;
+}
+.category.active span { box-shadow: var(--nm-in); }
+.checkout-progress > li.complete > button > span { color: #fff; background: var(--nm-green); box-shadow: var(--nm-out-xs); }
+.checkout-progress::before, .checkout-progress::after { height: 4px; border-radius: 4px; }
+.checkout-progress::before { background: var(--nm-bg); box-shadow: var(--nm-in-sm); }
+.checkout-progress::after { background: var(--nm-green); }
+
+/* ---------- Cekung (inset) ---------- */
+.searchbox, .field input, .field textarea, .field select, .shipping-quote, .sim-box,
+.combo-split, .rating-form, .rating-done, .return-form, .order-note, .tx-empty,
+.empty-state, .cancel-confirm, .rating-form textarea, .return-form textarea, .size-picker.error {
+  border: 0;
+  background-color: var(--nm-bg);
+  box-shadow: var(--nm-in);
+}
+.empty-state { border-radius: 24px; }
+.searchbox { box-shadow: var(--nm-in); }
+.searchbox:focus-within, .field input:focus, .field textarea:focus, .field select:focus {
+  box-shadow: var(--nm-in), 0 0 0 2px rgba(36, 71, 50, .35);
+}
+.searchbox button { background: var(--nm-bg); box-shadow: var(--nm-out-xs); }
+.field.error input, .field.error textarea, .field.error select { background-color: var(--nm-bg); box-shadow: var(--nm-in), 0 0 0 2px rgba(199, 91, 66, .55); }
+.field.valid input, .field.valid textarea, .field.valid select { box-shadow: var(--nm-in), 0 0 0 2px rgba(47, 122, 74, .4); }
+.field select { background-color: var(--nm-bg); }
+.shipping-quote, .sim-box, .combo-split { box-shadow: var(--nm-in-sm); }
+.shipping-quote.ready { background: var(--nm-bg); }
+.shipping-quote > span, .menu-icon, .wallet-icon, .payment-options > button > span,
+.empty-state > span, .tx-icon, .cart-size, .order-status, .payment-options i {
+  border: 0;
+  box-shadow: var(--nm-in-sm);
+}
+.shipping-quote > span, .menu-icon, .wallet-icon, .payment-options > button > span, .empty-state > span { background: var(--nm-bg); }
+.menu-icon, .wallet-icon { color: var(--nm-green); }
+.payment-options > button.selected i { color: #fff; background: var(--nm-green); box-shadow: var(--nm-out-xs); }
+.payment-options i { background: var(--nm-bg); }
+.order-status, .cart-size { background: var(--nm-bg); }
+.order-status { color: #a04d2e; }
+.order-status.done { color: #2f7a4a; background: var(--nm-bg); }
+.order-status.cancelled { color: #b3402f; background: var(--nm-bg); }
+.order-status.returned { color: #a8741b; background: var(--nm-bg); }
+.order-note.cancelled, .order-note.returned { background: var(--nm-bg); }
+.cancel-confirm { box-shadow: var(--nm-in-sm); }
+.cancel-confirm button.danger { color: #fff; background: #b3402f; box-shadow: var(--nm-out-xs); }
+.tx-icon.topup { color: #2f7a4a; background: var(--nm-bg); }
+.tx-icon.refund { color: #2f7a4a; background: var(--nm-bg); }
+.tx-icon.payment { color: #b85a33; background: var(--nm-bg); }
+.cart-item img, .order-items img { box-shadow: var(--nm-out-xs); }
+
+/* ---------- Garis pemisah jadi alur halus ---------- */
+.color-row, .cart-total, .filter-group, .menu-item + .menu-item,
+.cart-sheet > .checkout, .address-form > .checkout, .order-total { border-color: var(--nm-line); }
+.menu-item { background: transparent; }
+.menu-item:hover { background: rgba(255, 255, 255, .25); }
+.menu-badge { box-shadow: var(--nm-out-xs); }
+
+/* ---------- Tombol utama hijau ---------- */
+.sheet-action > button, .checkout, .wallet-card > button, .filter-actions button:last-child,
+.order-action.primary, .return-actions button.primary {
+  color: #fff;
+  border: 0;
+  background: var(--nm-green);
+  box-shadow: var(--nm-out-sm);
+}
+.cart-sheet > .checkout, .address-form > .checkout { box-shadow: var(--nm-out); }
+.sheet-action > button:hover, .checkout:hover, .wallet-card > button:hover,
+.filter-actions button:last-child:hover, .order-action.primary:hover, .return-actions button.primary:hover { background: #1d3b29; }
+.sheet-action > button:active, .checkout:active, .wallet-card > button:active,
+.filter-actions button:last-child:active, .order-action.primary:active, .return-actions button.primary:active { box-shadow: var(--nm-press-green); }
+.filter-actions button:last-child:disabled, .checkout:disabled { color: #8d968f; background: var(--nm-bg); box-shadow: var(--nm-in-sm); }
+.order-action { color: #b3402f; }
+.order-action.neutral { color: var(--nm-green); }
+
+/* ---------- Kartu hijau (aksen) ---------- */
+.promo-card { box-shadow: var(--nm-out); }
+.profile-card { box-shadow: var(--nm-out); }
+.wallet-balance { box-shadow: var(--nm-out-sm); }
+.checkout-success > span { box-shadow: var(--nm-out-sm); }
+.checkout-success > div, .track-button { background: var(--nm-bg); }
+.track-button { box-shadow: var(--nm-out-sm); }
+.eta-card > span, .delivery-summary > span, .location-icon { box-shadow: var(--nm-out-xs); }
+
+/* ---------- Navigasi bawah ---------- */
+.bottom-nav {
+  border: 0;
+  background: var(--nm-bg);
+  box-shadow: var(--nm-out);
+  backdrop-filter: none;
+}
+.bottom-nav button { border-radius: 18px; }
+.bottom-nav button.active { box-shadow: var(--nm-in-sm); }
+.bottom-nav button:hover { transform: none; }
+
+/* ---------- Kontrol: slider, switch, timeline ---------- */
+.price-range { height: 10px; border-radius: 10px; background: var(--nm-bg); box-shadow: var(--nm-in-sm); }
+.price-range::-webkit-slider-runnable-track { background: transparent; }
+.price-range::-webkit-slider-thumb { border: 0; background: var(--nm-green); box-shadow: var(--nm-out-xs); }
+.price-range::-moz-range-track { background: transparent; }
+.price-range::-moz-range-thumb { border: 0; background: var(--nm-green); box-shadow: var(--nm-out-xs); }
+.switch { background: var(--nm-bg); box-shadow: var(--nm-in-sm); }
+.switch i { background: var(--nm-bg); box-shadow: var(--nm-out-xs); }
+.switch.on { background: #cfdacb; box-shadow: var(--nm-in-sm); }
+.switch.on i { background: var(--nm-green); }
+.track-timeline li::before { width: 4px; border-radius: 4px; background: var(--nm-bg); box-shadow: var(--nm-in-sm); }
+.track-timeline li.done::before { background: var(--nm-green); box-shadow: none; }
+.track-timeline i { border: 0; background: var(--nm-bg); box-shadow: var(--nm-out-xs); }
+.track-timeline li.done i { background: var(--nm-green); }
+.track-timeline li.current i { background: var(--nm-accent); box-shadow: var(--nm-out-xs), 0 0 0 4px rgba(221, 110, 66, .2); }
+.route-card { background: var(--nm-bg); }
+
+/* ---------- Toast ---------- */
+.toast { box-shadow: 8px 8px 18px rgba(60, 72, 60, .35), -4px -4px 12px var(--nm-light); }
+
+/* ---------- Tampilan desktop: rail navigasi samping tetap timbul ---------- */
+@media (min-width: 600px) {
+  .bottom-nav { box-shadow: var(--nm-out); }
+  .phone-shell { box-shadow: none; }
+}
+
+/* ---------- Sentuhan akhir ---------- */
+.category span, .icon-button { color: #34463a; }
+.category { color: #4a574e; }
+.category.active { color: var(--nm-green); }
+.eyebrow { color: #9a4a2b; }
+::placeholder { color: #7b857d; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+
+.searchbox input:focus-visible { outline: none; }
+
+/* ===== Kolom pencarian selalu terlihat saat halaman di-scroll ===== */
+.content-scroll { --gx: 20px; }
+@media (max-width: 359px) { .content-scroll { --gx: 15px; } }
+@media (min-width: 431px) and (max-width: 599px) { .content-scroll { --gx: 28px; } }
+@media (min-width: 600px) { .content-scroll { --gx: 36px; } }
+@media (min-width: 1024px) { .content-scroll { --gx: 40px; } }
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) { .content-scroll { --gx: 20px; } }
+
+.search-row {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  padding: max(10px, env(safe-area-inset-top)) 0 14px;
+}
+
+/* latar penuh selebar layar supaya konten yang lewat di bawahnya tidak tembus */
+.search-row::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--gx));
+  content: '';
+  background: var(--nm-bg);
+  box-shadow: 0 8px 14px -10px rgba(70, 82, 70, .28);
+}
+
+/* Padding atas dipindah dari area scroll ke topbar, supaya sticky menempel
+   tepat di tepi atas layar (tanpa celah tempat konten terlihat lewat). */
+.content-scroll { padding-top: 0; }
+.topbar { padding-top: max(22px, env(safe-area-inset-top)); }
+@media (min-width: 1024px) {
+  .content-scroll { padding-top: 0; }
+  .topbar { padding-top: 38px; min-height: 86px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
+  .content-scroll { padding-top: 0; }
+  .topbar { padding-top: max(16px, env(safe-area-inset-top)); }
+}
+
+@media (min-width: 1024px) {
+  /* sisi kiri tidak bisa di-scroll, jadi aman melebar sampai tepi layar */
+  .search-row::before { left: -200px; }
+}
