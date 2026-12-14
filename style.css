@@ -3648,3 +3648,160 @@ body { background: var(--nm-bg); }
 .install-steps li { display: grid; grid-template-columns: 30px 1fr; align-items: start; gap: 12px; color: #34463a; font-size: 12px; line-height: 1.55; }
 .install-steps i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--nm-green); background: var(--nm-bg); box-shadow: var(--nm-out-xs); font-size: 12px; font-style: normal; font-weight: 700; }
 .install-sheet h2 { margin-bottom: 10px; }
+/* ===== Keranjang: tampilan profesional ===== */
+.cart-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.cart-head .eyebrow { margin-bottom: 2px; }
+.cart-head h2 {
+  margin: 0;
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.cart-count {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--nm-green);
+  background: var(--nm-bg);
+  box-shadow: var(--nm-in-sm);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cart-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--nm-bg);
+  box-shadow: var(--nm-out-sm);
+}
+.cart-item img {
+  width: 76px;
+  height: 88px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: none;
+}
+.cart-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.cart-info small {
+  color: #8a5b42;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cart-item h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cart-info .cart-size {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  padding: 3px 10px;
+  color: #34463a;
+  font-size: 10px;
+}
+.cart-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cart-side strong {
+  color: #1e2b22;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.cart-item .cart-remove {
+  width: auto;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: #8a4b3c;
+  background: transparent;
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+.cart-item .cart-remove:hover { color: #b3402f; background: rgba(179, 64, 47, .08); }
+.cart-item .cart-remove:active { box-shadow: var(--nm-in-sm); }
+.cart-remove:focus-visible, .cart-item + .cart-item { outline-offset: 2px; }
+.cart-remove:focus-visible { outline: 2px solid var(--nm-green); }
+
+.cart-summary {
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--nm-bg);
+  box-shadow: var(--nm-in-sm);
+}
+.cart-summary .cart-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  color: #4a574e;
+  font-size: 13px;
+}
+.cart-summary .cart-total strong { color: #1e2b22; font-size: 20px; }
+.cart-summary .cart-note {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--nm-line);
+  color: #66716a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.cart-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 14px 0 4px;
+  color: #4a574e;
+  font-size: 11px;
+  font-weight: 600;
+}
+.cart-trust svg { color: var(--nm-green); }
+
+@media (max-width: 359px) {
+  .cart-item { grid-template-columns: 64px minmax(0, 1fr); }
+  .cart-item img { width: 64px; height: 76px; }
+  .cart-side { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+}
+.cart-item img { flex: none; background: #d6dcd2; font-size: 0; color: transparent; }
