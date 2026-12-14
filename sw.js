@@ -1,7 +1,7 @@
 /* Vallzada — service worker: cache aplikasi agar bisa dibuka offline. */
-const VERSION = 'vallzada-v1';
+const VERSION = 'vallzada-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'shipping.js', 'tracking.js',
-  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/icon.svg'];
+  'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
