@@ -51,6 +51,7 @@ const ICONS = {
   edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
   receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
+  download: '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>',
   wallet: '<path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/>',
 };
 
@@ -179,6 +180,14 @@ const S = {
   splash: 'show',
 };
 S.draftProfile = { ...S.profile };
+
+/* ----- Install aplikasi (PWA) ----- */
+const isStandalone = () =>
+  (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+const isIOS = () =>
+  /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const installSupported = () => 'serviceWorker' in navigator && location.protocol !== 'file:';
+S.install = { deferred: null, installed: isStandalone(), dismissed: loadStored('installDismissed', false) };
 
 let toastTimer, listTimer, splashTimer;
 
@@ -378,6 +387,28 @@ const togglePref = (key, label) => {
   notify(`${label} ${was ? 'dinonaktifkan' : 'diaktifkan'}`);
 };
 
+/* ----- Install ----- */
+const installApp = async () => {
+  const d = S.install.deferred;
+  if (!d) { S.profileSheet = 'install'; render(); return; }   // belum ada prompt: tampilkan panduan manual
+  S.install.deferred = null;
+  d.prompt();
+  try {
+    const { outcome } = await d.userChoice;
+    if (outcome === 'accepted') { notify('Memasang Vallzada…'); return; }
+  } catch { /* prompt ditutup */ }
+  render();
+};
+
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); S.install.deferred = e; render(); });
+window.addEventListener('appinstalled', () => { S.install.installed = true; S.install.deferred = null; notify('Vallzada berhasil dipasang'); });
+if (window.matchMedia) {
+  const mq = window.matchMedia('(display-mode: standalone)');
+  const onMode = (e) => { S.install.installed = e.matches; render(); };
+  if (mq.addEventListener) mq.addEventListener('change', onMode);
+}
+if (installSupported()) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
 /* ----- Saldo ----- */
 const openWallet = () => { S.topUpValue = ''; S.topUpError = ''; S.profileSheet = 'wallet'; render(); };
 
@@ -562,6 +593,7 @@ function profileView() {
     { icon: 'receipt', title: 'Pesanan saya', hint: S.orders.length ? `${S.orders.length} pesanan tercatat` : 'Belum ada pesanan', badge: S.orders.length, act: 'open-orders' },
     { icon: 'map', title: 'Alamat pengiriman', hint: S.address.address ? `${S.address.address}, ${S.address.city}` : 'Belum diatur', act: 'open-address' },
   ];
+  if (!S.install.installed) menuItems.push({ icon: 'download', title: 'Pasang aplikasi', hint: 'Tambahkan Vallzada ke layar utama', act: 'install' });
   const prefItems = [
     { key: 'promo', title: 'Promo & penawaran', hint: 'Kabar diskon dan koleksi baru' },
     { key: 'orderUpdates', title: 'Status pesanan', hint: 'Pembaruan pengiriman pesananmu' },
@@ -608,6 +640,17 @@ function productCard(p) {
   </article>`;
 }
 
+function installBanner() {
+  const i = S.install;
+  if (i.installed || i.dismissed || (!i.deferred && !isIOS())) return '';
+  return `<section class="install-card" aria-label="Pasang aplikasi">
+    <span class="install-icon">${icon('download', 22)}</span>
+    <div><strong>Pasang aplikasi Vallzada</strong><small>Buka lebih cepat dari layar utama, bisa dipakai offline.</small></div>
+    <button class="install-btn" data-act="install">Pasang</button>
+    <button class="install-close" data-act="install-dismiss" aria-label="Tutup">${icon('close', 15)}</button>
+  </section>`;
+}
+
 function homeView() {
   const d = derived(), list = visibleProducts();
   const fav = S.activeNav === 'Favorit';
@@ -632,6 +675,8 @@ function homeView() {
   </div>
 
   ${walletCard()}
+
+  ${installBanner()}
 
   <section class="promo-card">
     <div><span class="promo-label">Hanya minggu ini</span><h2>Essentials, lebih ringan.</h2><p>Diskon hingga 30% untuk koleksi terpilih.</p>
@@ -819,6 +864,23 @@ function ordersSheet() {
   </div>`;
 }
 
+function installSheet() {
+  const ios = isIOS();
+  const steps = ios
+    ? ['Buka halaman ini di <b>Safari</b>, lalu ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).',
+       'Gulir dan pilih <b>Tambahkan ke Layar Utama</b>.',
+       'Ketuk <b>Tambah</b>. Vallzada muncul di layar utama seperti aplikasi biasa.']
+    : ['Buka menu browser (<b>⋮</b> di Chrome/Edge, atau ikon pasang di kolom alamat pada komputer).',
+       'Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.',
+       'Konfirmasi. Vallzada terbuka di jendelanya sendiri dan bisa dipakai offline.'];
+  return `<div class="filter-sheet install-sheet"><p class="eyebrow">Aplikasi</p><h2>Pasang Vallzada</h2>
+    <p class="form-intro">Akses lebih cepat dari layar utama, tampil layar penuh tanpa bilah browser, dan tetap terbuka saat sinyal lemah.</p>
+    ${installSupported() ? '' : '<p class="install-note">Fitur pasang hanya aktif jika halaman dibuka lewat <b>https://</b> atau <b>localhost</b>. Saat dibuka langsung dari file (file://), browser tidak mengizinkannya.</p>'}
+    <ol class="install-steps">${steps.map((t, n) => `<li><i>${n + 1}</i><span>${t}</span></li>`).join('')}</ol>
+    <button class="checkout" data-act="close-sheet">Mengerti ${icon('check', 18)}</button>
+  </div>`;
+}
+
 function filterSheet() {
   const df = S.draftFilters;
   const draftCount = applyProductFilters(baseList(), df).length;
@@ -933,6 +995,7 @@ function sheetContent() {
   if (S.profileSheet === 'wallet') return walletSheet();
   if (S.profileSheet === 'track') return trackSheet();
   if (S.profileSheet === 'orders') return ordersSheet();
+  if (S.profileSheet === 'install') return installSheet();
   if (S.filterOpen) return filterSheet();
   if (S.selected) return productSheet();
   return cartSheet();
@@ -1050,6 +1113,8 @@ const A = {
   'open-orders': () => { S.profileSheet = 'orders'; render(); },
   'open-address': openAddressSheet,
   'toggle-pref': (el) => togglePref(el.dataset.arg, el.dataset.label),
+  install: installApp,
+  'install-dismiss': () => { S.install.dismissed = true; saveStored('installDismissed', true); render(); },
   preset: (el) => { S.topUpValue = el.dataset.arg; S.topUpError = ''; render(); },
   // filter
   'draft-sort': (el) => { S.draftFilters = { ...S.draftFilters, sort: el.dataset.arg }; render(); },
