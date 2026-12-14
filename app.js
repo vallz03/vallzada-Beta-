@@ -52,6 +52,8 @@ const ICONS = {
   receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
   download: '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>',
+  trash: '<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.8 12.5h9.4L17.5 7"/><path d="M10 11v5M14 11v5"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/>',
   wallet: '<path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/>',
 };
 
@@ -927,13 +929,17 @@ function cartSheet() {
 
   let content = '';
   if (step === 0) {
-    content = `<p class="eyebrow">Pesananmu</p><h2>Tas belanja <span>(${S.cart.length})</span></h2>
+    content = `<header class="cart-head"><div><p class="eyebrow">Pesananmu</p><h2>Tas belanja</h2></div>
+      <span class="cart-count" aria-label="${S.cart.length} item">${S.cart.length} item</span></header>
       ${d.cartProducts.length ? `
-        <div class="cart-list">${d.cartProducts.map((p, i) => `<div class="cart-item"><img src="${p.image}" alt="">
-          <div><small>${p.category}</small><h3>${esc(p.name)}</h3>${p.size ? `<span class="cart-size">Ukuran ${esc(p.size)}</span>` : ''}<strong>${rupiah(p.price)}</strong></div>
-          <button data-act="remove" data-arg="${i}" aria-label="Hapus ${esc(p.name)}">${icon('close', 17)}</button></div>`).join('')}</div>
-        <div class="cart-total"><span>Subtotal</span><strong>${rupiah(d.subtotal)}</strong></div>
-        <p class="cart-note">Ongkos kirim dihitung setelah kamu memilih kota dan kecamatan.</p>
+        <ul class="cart-list">${d.cartProducts.map((p, i) => `<li class="cart-item"><img src="${p.image}" alt="${esc(p.name)}">
+          <div class="cart-info"><small>${p.category}</small><h3>${esc(p.name)}</h3>${p.size ? `<span class="cart-size">Ukuran ${esc(p.size)}</span>` : ''}</div>
+          <div class="cart-side"><strong>${rupiah(p.price)}</strong>
+            <button class="cart-remove" data-act="remove" data-arg="${i}" aria-label="Hapus ${esc(p.name)} dari tas">${icon('trash', 15)}<span>Hapus</span></button></div></li>`).join('')}</ul>
+        <section class="cart-summary" aria-label="Ringkasan pesanan">
+          <div class="cart-total"><span>Subtotal (${d.cartProducts.length} produk)</span><strong>${rupiah(d.subtotal)}</strong></div>
+          <p class="cart-note">Ongkos kirim dihitung setelah kamu memilih kota dan kecamatan.</p></section>
+        <p class="cart-trust">${icon('shield', 16)} Transaksi aman &amp; pengembalian 7 hari</p>
         <button class="checkout" data-act="goto-step" data-arg="1">Lanjut checkout ${icon('arrow', 18)}</button>`
         : `<div class="empty-state compact"><span>${icon('bag', 28)}</span><h3>Tasmu masih kosong</h3><p>Produk pilihanmu akan muncul di sini.</p></div>`}`;
   } else if (step === 1) {
